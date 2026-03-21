@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:sneakers/models/cart.dart';
 import 'package:sneakers/pages/intropage.dart';
 
 void main() {
@@ -10,9 +12,9 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Intropage(),
+    return ChangeNotifierProvider(create: (context) => Cart(),builder: (context,child)=>const MaterialApp(
       debugShowCheckedModeBanner: false,
-    );
+      home: Intropage(),
+    ),);
   }
 }

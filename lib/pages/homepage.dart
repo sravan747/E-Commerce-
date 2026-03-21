@@ -31,64 +31,50 @@ class _HomepageState extends State<Homepage> {
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.blueGrey,
-        leading: Builder(builder: (context)=>IconButton(
-          onPressed: () {
-            Scaffold.of(context).openDrawer();
-          },
-          icon: Icon(Icons.menu, color: Colors.white),
-          color: Colors.white,
+        leading: Builder(
+          builder: (context) => IconButton(
+            onPressed: () {
+              Scaffold.of(context).openDrawer();
+            },
+            icon: Icon(Icons.menu, color: Colors.white),
+            color: Colors.white,
+          ),
         ),
-      ),),
+      ),
       drawer: Drawer(
         backgroundColor: Colors.black,
-        child: Center(
-          child: Column(
-            children: [
-              DrawerHeader(
-                child: Image.asset('assets/images/logo.png',color: Colors.white,)
-                ),
-          
-                // Padding(
-                //   padding: const EdgeInsets.all(8.0),
-                //   child: Divider(
-                //     color: Colors.grey,
-                //   ),
-                // ),
+        child: Column(
+          children: [
+            DrawerHeader(
+              child: Image.asset('assets/images/logo.png', color: Colors.white),
+            ),
 
-                SizedBox(height: 15,),
-          
-                Padding(
-                  padding: const EdgeInsets.only(left: 25.0),
-                  child: ListTile(
-                    leading: Icon(
-                      Icons.home,
-                      color: Colors.white,
-                    ),
-                    title: Text(
-                      'Home',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                ),
+            Padding(
+              padding: const EdgeInsets.only(left: 25.0),
+              child: ListTile(
+                leading: Icon(Icons.home, color: Colors.white),
+                title: Text('Home', style: TextStyle(color: Colors.white)),
+              ),
+            ),
 
-                SizedBox(height: 10,),
-          
-                Padding(
-            
-                  padding: const EdgeInsets.only(left: 25.0),
-                  child: ListTile(
-                    leading: Icon(
-                      Icons.shopping_bag,
-                      color: Colors.white,
-                    ),
-                    title: Text(
-                      'Cart',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                )
-            ],
-          ),
+            Padding(
+              padding: const EdgeInsets.only(left: 25.0),
+              child: ListTile(
+                leading: Icon(Icons.shopping_bag, color: Colors.white),
+                title: Text('Cart', style: TextStyle(color: Colors.white)),
+              ),
+            ),
+
+            Spacer(),
+
+            Padding(
+              padding: const EdgeInsets.only(left: 15.0, bottom: 20),
+              child: ListTile(
+                leading: Icon(Icons.person_outline, color: Colors.white),
+                title: Text('Profile', style: TextStyle(color: Colors.white)),
+              ),
+            ),
+          ],
         ),
       ),
       body: _pages[_selctedindex],
